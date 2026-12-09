@@ -73,7 +73,7 @@ class Tray:
         if roles:
             items += [pystray.MenuItem("角色預設（點選即切換聲音與語速）", None, enabled=False), *roles,
                       pystray.Menu.SEPARATOR]
-        items += [pystray.MenuItem("點選即切換目前聲音（OpenCatVoice 同步）", None, enabled=False), *top]
+        items += [pystray.MenuItem("點選即切換目前聲音", None, enabled=False), *top]
         items += [pystray.MenuItem(menu_label(group), pystray.Menu(*voices)) for group, voices in groups.items()]
         items += [pystray.Menu.SEPARATOR, pystray.MenuItem("結束（API 一併關閉）", self._post(self.quit))]
         return items

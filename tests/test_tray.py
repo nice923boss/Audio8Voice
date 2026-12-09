@@ -78,7 +78,7 @@ def test_presets_listed_on_top_and_switch_voice_and_speed():
     texts = [i.text for i in t._menu_items()]
     head = texts.index("角色預設（點選即切換聲音與語速）")
     assert texts[head + 1:head + 3] == ["1. 旁白（小雨，1.2 倍）", "2. 孤兒（找不到聲音，1.0 倍）"]
-    assert head < texts.index("點選即切換目前聲音（OpenCatVoice 同步）")
+    assert head < texts.index("點選即切換目前聲音")
     by_text(t._menu_items())["1. 旁白（小雨，1.2 倍）"](t.icon)
     assert t.app.cfg["voice"] == BUILTIN_ID  # queued, not run on the pystray thread
     t.drain()

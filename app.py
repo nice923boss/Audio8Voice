@@ -163,7 +163,7 @@ class App:
         speed_box.pack(side="left", padx=8)
         speed_box.bind("<Return>", self._on_speed)
         speed_box.bind("<FocusOut>", self._on_speed)
-        ttk.Label(spd, text="倍（0.5～2.0，套用在這裡的合成與另存 WAV；OpenCatVoice 用它自己的語速，Video Console 用人物表的語速）",
+        ttk.Label(spd, text="倍（0.5～2.0，套用在這裡的合成與另存 WAV；API 依請求的 speed）",
                   foreground="#666").pack(side="left")
         syn_btns = ttk.Frame(syn_box)
         syn_btns.pack(fill="x", padx=8)
@@ -175,7 +175,7 @@ class App:
         self.result_var = tk.StringVar()
         tk.Label(syn_box, textvariable=self.result_var, anchor="w", fg="#555").pack(fill="x", padx=8, pady=(4, 8))
 
-        log_box = ttk.LabelFrame(right, text="API 請求紀錄（OpenCatVoice 選「Audio8」時會出現在這裡）")
+        log_box = ttk.LabelFrame(right, text="API 請求紀錄")
         log_box.pack(fill="x", padx=(10, 0), pady=(8, 0))
         self.log_text = tk.Text(log_box, height=6, state="disabled", wrap="char", fg="#333")
         self.log_text.pack(fill="x", padx=8, pady=8)
@@ -393,7 +393,7 @@ class App:
         return {"voice": voice_id, "voice_name": self._current().name, "speed": self.cfg["speed"], "preset": preset_name}
 
     def _activate(self, voice: Voice) -> None:
-        self.current_var.set(f"目前聲音（OpenCatVoice 也用這個）：{voice.name}")
+        self.current_var.set(f"目前聲音（API 沒指定聲音時也用這個）：{voice.name}")
         self._refresh_presets()
         if voice.path is not None and not self.busy and self.library.load(voice) is None:
             self._bg("準備參考音中（Whisper 轉錄、切片、編碼，第一次約 30 秒）…",
