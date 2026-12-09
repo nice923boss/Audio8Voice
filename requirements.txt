@@ -1,0 +1,15 @@
+# Install PyTorch with CUDA first (see README), then: py -3.12 -m pip install -r requirements.txt
+# Versions below are the ones this project was tested with.
+transformers==4.57.6
+safetensors==0.7.0
+huggingface-hub==0.36.2
+numpy==2.4.4
+soundfile==0.13.1
+sounddevice==0.5.5
+faster-whisper==1.2.1
+opencc-python-reimplemented==0.1.7
+fastapi==0.135.2
+uvicorn==0.42.0
+pydantic==2.12.5
+pystray==0.19.5
+pillow==12.3.0

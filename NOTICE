@@ -1,0 +1,17 @@
+Audio8Voice
+Copyright 2026 黃政文
+
+本專案使用 Edge0 釋出的 Audio8 TTS Preview 0.6B 模型（Apache License 2.0）：
+  https://huggingface.co/Edge0/Audio8-TTS-Preview-0.6b
+  https://github.com/Edge0-AI/Audio8_TTS
+模型權重與模型程式碼不包含在本專案，由 download_model.py 從 Hugging Face 下載。
+
+decoder.py 依該模型 modeling_arktts.py 的取樣與解碼邏輯重新實作成 CUDA graph 版本，
+並呼叫該模型的內部方法。
+
+上游 Audio8 TTS 的 NOTICE：
+  The model architecture is inspired by the DualAR design used in Fish Audio
+  S2 Pro.
+
+本專案不是 Edge0 的官方專案，與 Edge0 沒有關係，也未經其認可。
+This is an unofficial project, not affiliated with or endorsed by Edge0.

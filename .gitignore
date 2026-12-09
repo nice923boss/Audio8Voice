@@ -1,0 +1,22 @@
+# Voices, recordings, reference cache, settings and log (personal data, never publish)
+data/
+voices/
+*.wav
+
+# Model weights: download with download_model.py
+model/
+
+# pythonw launcher files, recreated by relink_launcher.bat
+pythonw_audio8voice.exe
+python312.dll
+python3.dll
+pyvenv.cfg
+
+# Owner's local notes
+GAPS.md
+_FOLDER_INFO.md
+
+# Caches
+__pycache__/
+.pytest_cache/
+.ruff_cache/
